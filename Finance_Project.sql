@@ -1,9 +1,6 @@
-/* =====================================================================
-   Finance Investor Analysis (SQL Server)
-   Dataset : 40 investors, 24 columns (age, gender, objective, avenue, ...)
-   Table   : FINANCE  (imported from Finance_data.csv using Import Flat File)
-   Levels  : Basic (10) | Intermediate (10) | Advanced (6)
-   ===================================================================== */
+
+   Finance Investor Analysis 
+   Dataset : 40 investors
 
 -- CREATE DATABASE FINANCE;   -- run once, then keep commented
 USE FINANCE;
@@ -12,10 +9,6 @@ GO
 -- Quick look at the data
 SELECT TOP 5 * FROM FINANCE;
 
-
-/* =====================================================================
-   BASIC
-   ===================================================================== */
 
 -- B1. Count total records in the dataset
 SELECT COUNT(*) AS total_records
@@ -70,11 +63,6 @@ WHERE Avenue = 'Fixed Deposits';
 SELECT Source, COUNT(*) AS no_of_investors
 FROM FINANCE
 GROUP BY Source;
-
-
-/* =====================================================================
-   INTERMEDIATE
-   ===================================================================== */
 
 -- I1. Group investors by age range and investment avenue
 SELECT
@@ -157,10 +145,6 @@ GO
 SELECT * FROM long_term_investors;
 GO
 
-
-/* =====================================================================
-   ADVANCED
-   ===================================================================== */
 
 -- A1. CTE for investor segmentation (Young / Mid / Senior by age)
 WITH segmented AS (
